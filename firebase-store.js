@@ -1,17 +1,21 @@
 import './data-store.js?v=20261011-1';
 import {normalizePartnerHospital} from './partner-hospitals.js?v=20261012-7';
 import { app, adminEmails, travelPassEnabled } from './firebase-config.js?v=20261012-1';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserSessionPersistence } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
 import { getFirestore, collection, doc, getDoc, getDocs, query, orderBy, runTransaction, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
 export const auth = getAuth(app);
+// Preserve sign-in across mobile tab/browser restarts, including existing sessions.
+// Firebase still enforces token refresh, account revocation and explicit sign-out.
+const persistenceReady = setPersistence(auth, browserLocalPersistence);
+persistenceReady.catch(error => console.warn('로그인 유지 저장소를 확인해 주세요.', error));
 const db = getFirestore(app);
 const customers = collection(db, 'travelCustomers');
 const model = window.TravelPassModel;
 export const steps = model.steps;
 export function isAdmin(user) { return !!user && user.emailVerified && adminEmails.includes(user.email) && user.providerData.some(p => p.providerId === 'google.com'); }
 export async function login() {
-  await setPersistence(auth, browserSessionPersistence);
+  await persistenceReady;
   return signInWithPopup(auth, new GoogleAuthProvider());
 }
 export function logout() { return signOut(auth); }

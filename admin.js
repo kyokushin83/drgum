@@ -1,4 +1,4 @@
-import * as TravelPassStore from './firebase-store.js?v=20261012-7';
+import * as TravelPassStore from './firebase-store.js?v=20261124-persistence';
 import {partnerHospitals, findPartnerHospital} from './partner-hospitals.js?v=20261012-7';
 (function () {
   'use strict';
