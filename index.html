@@ -172,6 +172,7 @@ button:hover{filter:brightness(.97)}
   font-weight:900;
   white-space:nowrap;
 }
+.vat-note{display:block;margin-top:4px;color:#64748b;font-size:12px;font-weight:500;line-height:1.4;text-align:right;white-space:nowrap}
 .checks{
   margin:14px 0 0;
   padding:0;
@@ -599,7 +600,7 @@ button:hover{filter:brightness(.97)}
             <h3 id="resultTitle">일본 출국 준비</h3>
             <div class="sub" id="resultRoute" style="margin:4px 0 0"></div>
           </div>
-          <div class="price" id="resultPrice">총 예상 0원</div>
+          <div><div class="price" id="resultPrice">총 예상 0원</div><small class="vat-note">부가세 별도</small></div>
         </div>
 
         <div class="summarybox">
@@ -887,7 +888,7 @@ function showQuote(){
 
   document.getElementById("priceList").innerHTML=
     fees.map(x=>`<div class="price-row"><span>${feeName(x)}</span><b>${won(feeAmount(x))}</b></div>`).join("")+
-    `<div class="price-row total"><span><b>총 예상금액</b></span><b>${won(total)}</b></div>`;
+    `<div class="price-row total"><span><b>총 예상금액</b></span><b>${won(total)}<small class="vat-note">부가세 별도</small></b></div>`;
 
   document.getElementById("result").classList.add("show");
   document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
