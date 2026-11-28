@@ -20,7 +20,7 @@
     const element=$(id),initial=Number(element.dataset.value||0);element.dataset.value=value;element.setAttribute('aria-label',String(value));
     if(reduced.matches||initial===value){element.textContent=value.toLocaleString('ko-KR');return;}
     const started=performance.now();
-    function tick(now){if(element.dataset.value!==String(value))return;const progress=Math.min((now-started)/900,1);element.textContent=Math.round(initial+(value-initial)*(1-Math.pow(1-progress,3))).toLocaleString('ko-KR');if(progress<1)requestAnimationFrame(tick);}
+    function tick(now){if(element.dataset.value!==String(value))return;const progress=Math.max(0,Math.min((now-started)/900,1));element.textContent=Math.round(initial+(value-initial)*(1-Math.pow(1-progress,3))).toLocaleString('ko-KR');if(progress<1)requestAnimationFrame(tick);}
     requestAnimationFrame(tick);
   }
   function records(){
@@ -29,7 +29,7 @@
     $('reset-filter').hidden=!selected;$('country-filter').value=selected;
     $('record-list').innerHTML=list.slice(0,visible).map((item,index)=>{
       const checks=item.preparationChecks.filter(Boolean).length;
-      return `<article class="record" style="--delay:${Math.min(index,5)*45}ms"><span class="country-icon" aria-hidden="true">${flags[item.country]||'🌐'}</span><div><h3>${escape(item.country)} 출국 준비</h3><p>${escape(month(item.departureMonth))} · 출국 기록</p></div><div class="record-meta"><span class="check-tag ${checks===4?'':'partial'}">${checks===4?'준비 항목 확인':`항목 기록 ${checks}/4`}</span><span class="step-dots" role="img" aria-label="준비 항목 ${checks}개 완료 기록">${item.preparationChecks.map(checked=>`<i class="${checked?'checked':''}"></i>`).join('')}</span></div></article>`;
+      return `<article class="record" style="--delay:${Math.min(index,5)*45}ms"><span class="country-icon" aria-hidden="true">${flags[item.country]||'🌐'}</span><div><h3>${escape(item.country)} 출국 준비</h3><p>${escape(month(item.departureMonth))} · 출국 기록</p></div><div class="record-meta"><span class="check-tag ${checks===4?'':'partial'}">${checks===4?'준비 항목 확인':checks===0?'준비 기록 미입력':`항목 기록 ${checks}/4`}</span><span class="step-dots" role="img" aria-label="${checks===0?'준비 기록 미입력':`준비 항목 ${checks}개 완료 기록`}">${item.preparationChecks.map(checked=>`<i class="${checked?'checked':''}"></i>`).join('')}</span></div></article>`;
     }).join('')||'<p class="loading">해당 국가의 등록 기록이 없습니다.</p>';
     $('load-more').hidden=visible>=list.length;
     document.querySelectorAll('.country-bar').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.country===selected)));
@@ -54,7 +54,7 @@
   function highlight(){
     if(!board)return;
     const item=board.cases[highlightIndex++%board.cases.length],checks=item.preparationChecks.filter(Boolean).length;
-    $('record-highlight').textContent=`${item.country} · ${month(item.departureMonth)} 출국 기록 · 준비 항목 ${checks}/4 확인`;
+    $('record-highlight').textContent=`${item.country} · ${month(item.departureMonth)} 출국 기록 · ${checks===0?'준비 기록 미입력':`준비 항목 ${checks}/4 확인`}`;
   }
   async function refresh(){
     lastFetch=Date.now();
