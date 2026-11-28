@@ -28,8 +28,7 @@
     $('result-count').textContent=`${list.length}건`;
     $('reset-filter').hidden=!selected;$('country-filter').value=selected;
     $('record-list').innerHTML=list.slice(0,visible).map((item,index)=>{
-      const checks=item.preparationChecks.filter(Boolean).length;
-      return `<article class="record" style="--delay:${Math.min(index,5)*45}ms"><span class="country-icon" aria-hidden="true">${flags[item.country]||'🌐'}</span><div><h3>${escape(item.country)} 출국 준비</h3><p>${escape(month(item.departureMonth))} · 출국 기록</p></div><div class="record-meta"><span class="check-tag ${checks===4?'':'partial'}">${checks===4?'준비 항목 확인':checks===0?'준비 기록 미입력':`항목 기록 ${checks}/4`}</span><span class="step-dots" role="img" aria-label="${checks===0?'준비 기록 미입력':`준비 항목 ${checks}개 완료 기록`}">${item.preparationChecks.map(checked=>`<i class="${checked?'checked':''}"></i>`).join('')}</span></div></article>`;
+      return `<article class="record" style="--delay:${Math.min(index,5)*45}ms"><span class="country-icon" aria-hidden="true">${flags[item.country]||'🌐'}</span><div><h3>${escape(item.country)} 출국 사례</h3><p>${escape(month(item.departureMonth))}</p></div><div class="record-meta"><span class="check-tag">등록 사례</span></div></article>`;
     }).join('')||'<p class="loading">해당 국가의 등록 기록이 없습니다.</p>';
     $('load-more').hidden=visible>=list.length;
     document.querySelectorAll('.country-bar').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.country===selected)));
@@ -37,7 +36,9 @@
   function choose(value,scroll=false){selected=value;visible=6;records();if(scroll)$('records').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});}
   function draw(snapshot){
     board=summarize(snapshot);
-    counter('total-count',board.cases.length);counter('country-count',board.countries.length);counter('checked-count',board.checked);
+    const year=new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Seoul'}).format(new Date());
+    counter('total-count',board.cases.length);counter('country-count',board.countries.length);counter('year-count',board.cases.filter(item=>item.departureMonth?.startsWith(year+'-')).length);
+    $('year-label').textContent=year+'년 출국월이 등록된 사례';
     $('latest-month').textContent=board.latest?board.latest.replace('-','. '):'미입력';
     $('country-bars').innerHTML=board.countries.map(([country,count])=>`<button type="button" class="country-bar" data-country="${escape(country)}" aria-pressed="false" aria-label="${escape(country)} ${count}건 보기"><span class="country-bar-top"><span>${flags[country]||'🌐'} ${escape(country)}</span><b>${count}건</b></span><span class="bar-track"><i class="bar-fill" style="--fill:${count/board.countries[0][1]*100}%"></i></span></button>`).join('');
     document.querySelectorAll('.country-bar').forEach(button=>button.onclick=()=>choose(button.dataset.country,true));
@@ -53,8 +54,8 @@
   }
   function highlight(){
     if(!board)return;
-    const item=board.cases[highlightIndex++%board.cases.length],checks=item.preparationChecks.filter(Boolean).length;
-    $('record-highlight').textContent=`${item.country} · ${month(item.departureMonth)} 출국 기록 · ${checks===0?'준비 기록 미입력':`준비 항목 ${checks}/4 확인`}`;
+    const item=board.cases[highlightIndex++%board.cases.length];
+    $('record-highlight').textContent=`${flags[item.country]||'🌐'} ${item.country} · ${month(item.departureMonth)}에 기록된 출국 이야기`;
   }
   async function refresh(){
     lastFetch=Date.now();
