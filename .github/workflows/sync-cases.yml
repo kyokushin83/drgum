@@ -1,0 +1,40 @@
+name: Update public case summary
+on:
+  schedule:
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync-cases.py
+      - .github/workflows/sync-cases.yml
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: public-case-summary
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch anonymized source columns
+        run: python scripts/sync-cases.py
+      - name: Publish daily snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/case-summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update anonymous case summary'
+            git push
+          fi
+      - name: Request Pages rebuild for the updated snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/${{ github.repository }}/pages/builds

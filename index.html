@@ -34,6 +34,11 @@ body{
 }
 .wrap{width:min(1100px,calc(100% - 32px));margin:0 auto}
 header{padding:18px 0}
+.section-tabs{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.section-tabs a{padding:9px 13px;border:1px solid #d8e4f7;border-radius:99px;font-size:12px;font-weight:800;text-decoration:none;color:#3d608c;background:#fff}
+.section-tabs a[aria-current]{color:#2563eb;background:#edf4ff;border-color:#c9dcff}
+.section-tabs .activity-tab::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#159b75;margin-right:6px;vertical-align:middle}
+@media(max-width:560px){.section-tabs{gap:4px}.section-tabs a{padding:8px 10px;font-size:11px}}
 .brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--navy)}
 .logo{
   width:42px;height:42px;border-radius:14px;
@@ -527,6 +532,7 @@ button:hover{filter:brightness(.97)}
       <div class="logo">D</div>
       <div>닥터검역<small>전국 반려동물 해외출국 준비 · DR. QUARANTINE</small></div>
     </div>
+    <nav class="section-tabs" aria-label="홈페이지 메뉴"><a href="./" aria-current="page">간편 견적</a><a class="activity-tab" href="activity.html">의뢰 현황</a></nav>
   </div>
 </header>
 

@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28T06:25:34+00:00",
+  "refreshHours": 24,
+  "cases": [
+    {
+      "country": "미국",
+      "departureMonth": "2026-10",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2026-08",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "말레이시아",
+      "departureMonth": "2026-08",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "말레이시아",
+      "departureMonth": "2026-08",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "베트남",
+      "departureMonth": "2026-07",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2026-07",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "대만",
+      "departureMonth": "2026-07",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2026-05",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2026-05",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "독일",
+      "departureMonth": "2026-05",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "말레이시아",
+      "departureMonth": "2026-03",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "아랍에미리트",
+      "departureMonth": "2026-02",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "러시아",
+      "departureMonth": "2026-01",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "체코",
+      "departureMonth": "2025-12",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2025-12",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2025-11",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2025-11",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2025-10",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "인도네시아",
+      "departureMonth": "2025-10",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "인도네시아",
+      "departureMonth": "2025-10",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "태국",
+      "departureMonth": "2025-09",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "태국",
+      "departureMonth": "2025-09",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "독일",
+      "departureMonth": "2025-09",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "우즈베키스탄",
+      "departureMonth": "2025-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "싱가포르",
+      "departureMonth": "2025-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "스웨덴",
+      "departureMonth": "2025-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "베트남",
+      "departureMonth": "2025-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "독일",
+      "departureMonth": "2025-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "독일",
+      "departureMonth": "2025-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "태국",
+      "departureMonth": "2025-07",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "독일",
+      "departureMonth": "2025-07",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2025-05",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2025-04",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "필리핀",
+      "departureMonth": "2025-02",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "태국",
+      "departureMonth": "2024-12",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "태국",
+      "departureMonth": "2024-12",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2024-12",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2024-12",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2024-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "미국",
+      "departureMonth": "2024-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "멕시코",
+      "departureMonth": "2024-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "독일",
+      "departureMonth": "2022-04",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "독일",
+      "departureMonth": "2022-04",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}
