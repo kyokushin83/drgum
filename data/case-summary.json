@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T10:57:27+00:00",
+  "updatedAt": "2026-12-02T17:31:08+00:00",
   "refreshHours": 24,
   "cases": [
     {
@@ -597,6 +597,36 @@
       "country": "캐나다",
       "departureMonth": "2026-08",
       "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "캐나다",
+      "departureMonth": "2026-08",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "캐나다",
+      "departureMonth": "2026-08",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "country": "중국",
+      "departureMonth": "2026-08",
+      "preparationChecks": [
         true,
         true,
         true,
@@ -614,13 +644,23 @@
       ]
     },
     {
-      "country": "중국",
+      "country": "일본",
       "departureMonth": "2026-08",
       "preparationChecks": [
-        true,
-        true,
-        true,
-        true
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2026-08",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
       ]
     },
     {
@@ -847,10 +887,10 @@
       "country": "캐나다",
       "departureMonth": "2026-07",
       "preparationChecks": [
-        true,
-        true,
-        true,
-        true
+        false,
+        false,
+        false,
+        false
       ]
     },
     {
@@ -874,6 +914,16 @@
       ]
     },
     {
+      "country": "캐나다",
+      "departureMonth": "2026-07",
+      "preparationChecks": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
       "country": "중국",
       "departureMonth": "2026-07",
       "preparationChecks": [
@@ -961,6 +1011,16 @@
         true,
         true,
         true
+      ]
+    },
+    {
+      "country": "영국",
+      "departureMonth": "2026-07",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
       ]
     },
     {
@@ -1407,6 +1467,16 @@
       "country": "일본",
       "departureMonth": "2026-05",
       "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2026-05",
+      "preparationChecks": [
         true,
         true,
         true,
@@ -1647,6 +1717,16 @@
       "country": "필리핀",
       "departureMonth": "2026-04",
       "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "필리핀",
+      "departureMonth": "2026-04",
+      "preparationChecks": [
         true,
         true,
         true,
@@ -1661,6 +1741,16 @@
         true,
         true,
         true
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2026-04",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
       ]
     },
     {
@@ -2177,6 +2267,16 @@
       "country": "일본",
       "departureMonth": "2026-02",
       "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2026-02",
+      "preparationChecks": [
         true,
         true,
         true,
@@ -2504,6 +2604,26 @@
       ]
     },
     {
+      "country": "영국",
+      "departureMonth": "2026-01",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "country": "영국",
+      "departureMonth": "2026-01",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
       "country": "미국",
       "departureMonth": "2026-01",
       "preparationChecks": [
@@ -2641,6 +2761,16 @@
         true,
         true,
         true
+      ]
+    },
+    {
+      "country": "일본",
+      "departureMonth": "2025-12",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
       ]
     },
     {
@@ -4841,6 +4971,16 @@
         true,
         true,
         true
+      ]
+    },
+    {
+      "country": "인도네시아",
+      "departureMonth": "2025-06",
+      "preparationChecks": [
+        false,
+        false,
+        false,
+        false
       ]
     },
     {
